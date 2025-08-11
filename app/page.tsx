@@ -10,6 +10,15 @@ async function getPosts() {
   return res.json()
 }
 
+interface Post {
+  _id: string
+  title: string
+  excerpt: string
+  coverImage?: string
+  createdAt: string
+  slug: string
+}
+
 export default async function Home() {
   const { posts } = await getPosts()
 
@@ -18,7 +27,7 @@ export default async function Home() {
       <h1 className="text-4xl font-bold mb-8">我的博客</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {posts?.map((post: any) => (
+        {posts?.map((post: Post) => (
           <Card key={post._id} className="hover:shadow-lg transition-shadow">
             {post.coverImage && (
               <div className="relative h-48 w-full">

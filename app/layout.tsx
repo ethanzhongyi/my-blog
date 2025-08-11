@@ -1,6 +1,7 @@
 // app/layout.tsx
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import Link from 'next/link'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -24,19 +25,19 @@ export default function RootLayout({
             <div className="container mx-auto px-4">
               <div className="flex h-16 items-center justify-between">
                 <div className="flex items-center space-x-8">
-                  <a href="/" className="text-xl font-bold">
+                  <Link href="/" className="text-xl font-bold">
                     我的博客
-                  </a>
+                  </Link>
                   <div className="hidden md:flex space-x-6">
-                    <a href="/" className="text-gray-600 hover:text-gray-900 transition-colors">
+                    <Link href="/" className="text-gray-600 hover:text-gray-900 transition-colors">
                       首页
-                    </a>
-                    <a href="/posts" className="text-gray-600 hover:text-gray-900 transition-colors">
+                    </Link>
+                    <Link href="/posts" className="text-gray-600 hover:text-gray-900 transition-colors">
                       文章
-                    </a>
-                    <a href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">
+                    </Link>
+                    <Link href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">
                       关于
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="hidden md:block">

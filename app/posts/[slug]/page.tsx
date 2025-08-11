@@ -11,8 +11,23 @@ async function getPost(slug: string) {
   return res.json()
 }
 
-export default async function PostPage({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug)
+interface Post {
+  title: string
+  author: string
+  createdAt: string
+  views: number
+  tags?: string[]
+  coverImage?: string
+  content: string
+}
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params;
+  const post: Post | null  = await getPost(slug)
   
   if (!post) {
     notFound()
